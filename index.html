@@ -4,304 +4,184 @@
 <head>
     <meta charset="UTF-8">
     <title>Bivash Magar | Software Engineer</title>
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Animate on scroll -->
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
     <style>
-
         body {
             background: radial-gradient(circle at top, #0f1220 0%, #05070d 45%, #05070d 100%);
             color: #f3f4f6;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI";
         }
-
-        /* NAV */
-        .navbar {
-            background:#020411;
-        }
-
-        /* HERO */
+        .navbar { background:#020411; }
         .hero {
             background: linear-gradient(135deg, #020412, #141a34);
             padding:90px 15px;
         }
-
-        .hero h1{
-            font-size:52px;
-            font-weight:800;
-        }
-
-        .hero p{
-            color:#bfc5ff;
-        }
-
-        /* BUTTON */
+        .hero h1 { font-size:52px; font-weight:800; }
+        .hero p { color:#bfc5ff; }
         .btn-main {
             background: linear-gradient(135deg,#5c58ff,#867dff);
-            border:none;
-            font-weight:700;
+            border:none; font-weight:700;
             box-shadow: 0 0 16px rgba(108,99,255,.35);
         }
-
-        .btn-main:hover{
-            background: linear-gradient(135deg,#837cff,#b2abff);
-        }
-
-        /* SECTIONS */
-        .section {
-            padding:80px 15px 40px;
-        }
-
-        h2 {
-            font-weight:700;
-            font-size:32px;`
-            margin-bottom:20px;
-        }
-
-        /* TAGS */
+        .btn-main:hover { background: linear-gradient(135deg,#837cff,#b2abff); }
+        .section { padding:80px 15px 40px; }
+        h2 { font-weight:700; font-size:32px; margin-bottom:20px; }
         .tag {
             background: linear-gradient(135deg, #303cff, #6c63ff);
-            color: white;
-            padding: 7px 14px;
-            border-radius: 99px;
-            margin: 5px;
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: 0 0 12px rgba(108,99,255,.25);
+            color: white; padding: 7px 14px; border-radius: 99px;
+            margin: 5px; display: inline-block; font-size: 13px;
+            font-weight: 600; box-shadow: 0 0 12px rgba(108,99,255,.25);
         }
-
-        /* CARDS */
         .card {
             background: rgba(20,24,38,0.9);
-            backdrop-filter: blur(14px);
-            border-radius: 18px;
-            padding: 20px;
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow:
-                    0 10px 30px rgba(0,0,0,.45),
-                    0 0 20px rgba(108,99,255,.12);
-            transition: all .25s ease;
+            backdrop-filter: blur(14px); border-radius: 18px;
+            padding: 20px; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 20px rgba(108,99,255,.12);
+            transition: all .25s ease; height: 100%;
         }
-
         .card:hover {
             transform: translateY(-6px) scale(1.01);
-            box-shadow:
-                    0 12px 40px rgba(108,99,255,.25),
-                    0 0 40px rgba(108,99,255,.2);
+            box-shadow: 0 12px 40px rgba(108,99,255,.25), 0 0 40px rgba(108,99,255,.2);
         }
-
-        /* CARD CONTENT */
-        .card h5 {
-            color: #ffffff;
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .card p{
-            color:#d7d7e3;
-        }
-
-        ul li{
-            color:#d7d7e3;
-        }
-
-        .card li {
-            margin-bottom:6px;
-        }
-
-        /* LINKS */
-        a {
-            color:#6c63ff;
-            font-weight:600;
-            text-decoration:none;
-        }
-
-        a:hover {
-            color:#8f89ff;
-        }
-
-        /* FOOTER */
+        .card h5 { color: #ffffff; font-size: 20px; font-weight: 700; }
+        .card p, ul li { color:#d7d7e3; }
+        .card li { margin-bottom:6px; font-size: 14px; }
+        .text-accent { color: #6c63ff; font-weight: 600; }
         footer {
-            background:#020411;
-            padding:30px 0;
-            color:#bbb;
+            background:#020411; padding:30px 0; color:#bbb;
             border-top:1px solid rgba(255,255,255,.08);
         }
-
     </style>
 </head>
 
 <body>
 
-<!-- NAV -->
 <nav class="navbar navbar-dark">
     <div class="container-lg">
-        <span class="navbar-brand fw-bold">Bivash Thapa Magar</span>
+        <span class="navbar-brand fw-bold">Bivash Magar</span>
         <span class="text-secondary d-none d-md-block">
-            Software Engineer • Java / Spring Boot / Laravel
+            Software Engineer • Java / Python / Laravel
         </span>
     </div>
 </nav>
 
-<!-- HERO -->
 <div class="hero text-center">
     <h1>Hi, I'm Bivash 👋</h1>
-    <p class="lead">Backend Software Engineer | Java • Spring Boot • Laravel • MySQL</p>
+    <p class="lead">Software Engineer | Specialized in Backend & AI Infrastructure</p>
 
     <div class="mt-4">
-        <a href="https://github.com/Bivash43" target="_blank" class="btn btn-main px-4 me-2">
-            GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/bivash-magar-connect" target="_blank"
-           class="btn btn-outline-light px-4">
-            LinkedIn
-        </a>
+        <a href="https://github.com/Bivash43" target="_blank" class="btn btn-main px-4 me-2">GitHub</a>
+        <a href="https://linkedin.com/in/bivash-magar-connect" target="_blank" class="btn btn-outline-light px-4">LinkedIn</a>
     </div>
 </div>
 
-<!-- ABOUT -->
 <div class="section container-lg" data-aos="fade-up">
     <h2>About Me</h2>
-
     <p>
-        Results-driven backend developer with hands-on experience delivering
-        enterprise banking applications operating in live environments.
-        I specialize in building scalable systems using Java Spring Boot,
-        Laravel, and REST APIs with strong focus on security and performance.
+        I am an enthusiastic Associate Software Engineer with a robust background in backend development[cite: 4]. 
+        My experience includes optimizing core banking systems for major financial institutions, where I achieved an 
+        80% improvement in processing times[cite: 5, 22].
     </p>
-
     <p>
-        Currently pursuing MRes in Artificial Intelligence in Business at the
-        University of Hertfordshire, bridging backend engineering with ML-driven
-        data analytics.
+        Currently, I am pursuing a <strong>Masters in Research in Artificial Intelligence in Business</strong> at the 
+        University of Hertfordshire[cite: 37, 38]. I am passionate about leveraging AI to transform business practices 
+        and building high-performance, event-driven architectures[cite: 7, 55].
     </p>
 </div>
 
-<!-- SKILLS -->
 <div class="section container-lg" data-aos="fade-up">
     <h2>Skills</h2>
-
-    <span class="tag">Java</span>
-    <span class="tag">Spring Boot</span>
-    <span class="tag">Laravel</span>
-    <span class="tag">PHP</span>
-    <span class="tag">Python</span>
-    <span class="tag">JavaScript</span>
-    <span class="tag">REST APIs</span>
-    <span class="tag">MySQL</span>
-    <span class="tag">Docker</span>
-    <span class="tag">Kubernetes (Basic)</span>
-    <span class="tag">CI/CD</span>
-    <span class="tag">Git</span>
-    <span class="tag">Linux</span>
+    <div>
+        <h6 class="text-white-50">Languages & Frameworks</h6>
+        <span class="tag">Java (Spring Boot)</span><span class="tag">PHP (Laravel)</span>
+        <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+    </div>
+    <div class="mt-3">
+        <h6 class="text-white-50">DevOps & Tools</h6>
+        <span class="tag">AWS (ECS)</span><span class="tag">Docker</span><span class="tag">Kafka</span>
+        <span class="tag">CI/CD (GitHub Actions)</span><span class="tag">Redis</span><span class="tag">Prometheus</span>
+    </div>
 </div>
 
-<!-- EXPERIENCE -->
 <div class="section container-lg" data-aos="fade-up">
-    <h2>Experience</h2>
-
+    <h2>Professional Experience</h2>
     <div class="row g-4">
         <div class="col-12">
             <div class="card">
-                <h5>Backend Developer — Amnil Technologies Pvt. Ltd.</h5>
-                <p>
-                    Kathmandu, Nepal | Jul 2023 – Jun 2025
-                </p>
-
+                <div class="d-flex justify-content-between flex-wrap">
+                    <h5>Gagiteck Inc — Intern Full Stack Software Engineer</h5>
+                    <span class="text-accent">01/2026 – 03/2026</span>
+                </div>
+                <p class="small text-white-50">Tampa, Florida (Remote)</p>
                 <ul>
-                    <li>Built 10+ core banking systems using Laravel & MySQL.</li>
-                    <li>Delivered onboarding platforms for Global IME & Machhapuchhre
-                        Banks — improving workflow efficiency by 70%.</li>
-                    <li>Increased backend performance by 25% via query optimization
-                        and caching.</li>
-                    <li>Designed workflow automation reducing manual processes by 40%.</li>
-                    <li>Ensured security compliance by collaborating with QA
-                        and frontend teams.</li>
+                    <li>Led deployment infrastructure using Amazon ECS and managed CI/CD pipelines via GitHub Actions[cite: 13, 14].</li>
+                    <li>Implemented Docker-based containerization and optimized deployment for staging and production[cite: 15].</li>
+                    <li>Set up centralized logging and monitoring to ensure high availability and performance tracking[cite: 16].</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card">
+                <div class="d-flex justify-content-between flex-wrap">
+                    <h5>AMNIL Technologies — Associate Software Engineer</h5>
+                    <span class="text-accent">04/2023 – 06/2025</span>
+                </div>
+                <p class="small text-white-50">Lalitpur, Nepal</p>
+                <ul>
+                    <li>Developed scalable backend systems for Grade A banking institutions using Laravel and MySQL[cite: 20, 22].</li>
+                    <li>Built secure RESTful APIs to support high-volume financial transactions and automated manual workflows[cite: 23, 24].</li>
+                    <li>Implemented role-based access control and security practices aligned with financial compliance[cite: 25].</li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
 
-<!-- PROJECTS -->
 <div class="section container-lg" data-aos="fade-up">
-    <h2>Projects</h2>
-
-    <div class="row g-4">
-
-        <div class="col-md-6">
-            <div class="card">
-                <h5>🩸 Blood Distribution System</h5>
-                <p>
-                    Hospital inventory & donor management system built with PHP,
-                    JavaScript & MySQL featuring advanced CRUD operations.
-                </p>
-                <a href="https://github.com/Bivash43/College-project" target="_blank">
-                    View on GitHub →
-                </a>
+    <h2>Featured Project</h2>
+    <div class="card border-primary">
+        <div class="d-flex justify-content-between flex-wrap">
+            <h5>🛡️ Sentinel System: Real-Time Fraud Detection</h5>
+            <span class="text-accent">03/2026 – Present</span>
+        </div>
+        <p>A multi-service orchestration platform designed for sub-5ms transaction analysis[cite: 44, 53].</p>
+        <div class="row">
+            <div class="col-md-6">
+                <ul>
+                    <li><strong>Architecture:</strong> Multi-service "Persistence-First" workflow using Java 21, Spring Boot, and Kafka[cite: 51, 52].</li>
+                    <li><strong>Performance:</strong> Redis-based Velocity Guard for high-frequency attack rejection[cite: 53].</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul>
+                    <li><strong>Observability:</strong> Real-time KPIs tracked via Prometheus, Micrometer, and Grafana[cite: 56].</li>
+                    <li><strong>DevOps:</strong> Full-stack containerization of 7+ services using Docker Compose[cite: 58].</li>
+                </ul>
             </div>
         </div>
-
-        <div class="col-md-6">
-            <div class="card">
-                <h5>📦 Inventory Forecasting System</h5>
-                <p>
-                    Laravel platform implementing Linear Regression models
-                    for stock demand forecasting achieving 30% better prediction accuracy.
-                </p>
-                <a href="https://github.com/Bivash43/Inventory-Management-System---Inventory-Forecasting" target="_blank">
-                    View on GitHub →
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card">
-                <h5>🎬 Movie Recommendation System</h5>
-                <p>
-                    Laravel backend with Python microservices integrating
-                    collaborative & content-based recommendation logic.
-                </p>
-                <a href="https://github.com/Bivash43/Movie_Recommendation" target="_blank">
-                    View on GitHub →
-                </a>
-            </div>
-        </div>
-
+        <a href="https://github.com/Bivash43/sentinal_system" target="_blank" class="text-accent mt-2 d-inline-block">View System Architecture on GitHub →</a>
     </div>
 </div>
 
-<!-- CONTACT -->
 <div class="section container-lg text-center" data-aos="fade-up">
-    <h2>Contact</h2>
-
+    <h2>Let's Connect</h2>
     <p>
         📧 <a href="mailto:bivash43e@gmail.com">bivash43e@gmail.com</a><br>
-        📞 +44 7534 633504<br>
-        📍 Wembley, London, UK
+        📍 Wembley, London, UK [cite: 2]
     </p>
 </div>
 
-<!-- FOOTER -->
 <footer class="text-center">
-    <p>
-        © <script>document.write(new Date().getFullYear())</script>
-        Bivash Thapa Magar — Backend Software Engineer
-    </p>
+    <p>© <script>document.write(new Date().getFullYear())</script> Bivash Magar — Software Engineer</p>
 </footer>
 
-<!-- AOS -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-    AOS.init({ duration:750 });
-</script>
+<script>AOS.init({ duration:750 });</script>
 
 </body>
 </html>
