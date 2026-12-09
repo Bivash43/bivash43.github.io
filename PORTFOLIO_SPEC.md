@@ -55,10 +55,11 @@ An interactive developer portfolio for **Bivash Thapa Magar** (*Software Enginee
   - Linux-themed dark-mode IDE screen frames on left laptop and center monitor (`main* • Python • London, UK`) with two-stage hover peek and delayed/click centered focus zoom
   - Interactive silhouette edge-glow overlays for repositioned wall headphones, PRS electric guitar, mechanical keyboard, wireless mouse, desk sticky note pad, and enlarged ring
   - Responsive desktop scaling with native-resolution photo rendering and zero horizontal scroll
-- [ ] **Sprint 2 — Sticky-Note Navigation & Dual-Screen Master–Detail Logic** *(Status: Upcoming)*
-  - Wire the 4 yellow sticky notes (`Experience`, `Projects`, `Education`, `Contact`) to shared navigation state
-  - Sync left laptop index/timeline selector with center desktop monitor detail pane
-  - Active-note visual indicator, keyboard accessibility, and smooth panel transitions
+- [x] **Sprint 2 — Sticky-Note Navigation & Dual-Screen Master–Detail Logic** *(Status: Completed)*
+  - Wire the 4 yellow sticky notes (`01. Experience`, `02. Projects`, `03. Education`, `04. Contact`) with elevated active state + push-pin indicator and `Home / README` reset button
+  - Wire the 3 teal/blue live focus sticky notes (`MRes AI Research`, `Agentic AI Assistant`, `Open to 2027 SWE/AI Roles`) for direct deep-jump into matching sections & items
+  - Sync left laptop master index (JSON status + quick jumps, Experience timeline, filterable Projects directory, Education switcher, Contact quick actions + Copy Email toast & CV PDF) with center desktop monitor detail views
+  - Add top-right Center Monitor `Focus` expand toggle, clickable Explorer sidebar, keyboard accessibility, `D`-key calibration HUD, and smooth panel transitions
 - [ ] **Sprint 3 — Full Portfolio Content Population** *(Status: Upcoming)*
   - Populate structured content for Experience, Projects, Education, and Contact
   - Add links, tech stack metadata, research highlights, and interactive project/role detail cards inside the IDE views
