@@ -58,8 +58,8 @@ An interactive developer portfolio for **Bivash Thapa Magar** (*Software Enginee
 - [x] **Sprint 2 — Sticky-Note Navigation & Dual-Screen Master–Detail Logic** *(Status: Completed)*
   - Wire the 4 yellow sticky notes (`01. Experience`, `02. Projects`, `03. Education`, `04. Contact`) with elevated active state + push-pin indicator and `Home / README` reset button
   - Wire the 3 teal/blue live focus sticky notes (`MRes AI Research`, `Agentic AI Assistant`, `Open to 2027 SWE/AI Roles`) for direct deep-jump into matching sections & items
-  - Sync left laptop master index (JSON status + quick jumps, Experience timeline, filterable Projects directory, Education switcher, Contact quick actions + Copy Email toast & CV PDF) with center desktop monitor detail views
-  - Add top-right Center Monitor `Focus` expand toggle, clickable Explorer sidebar, keyboard accessibility, `D`-key calibration HUD, and smooth panel transitions
+  - Sync left laptop workspace file Explorer (`README.md`, `experience.md`, `projects.json`, `education.md`, `contact.sh`) and dynamic 4-key Experience/Education JSON (`active_file`, `inspecting`, `duration`, `core`) with center monitor contextual lists and detail views
+  - Restore two-stage hover peek + delayed centered dwell zoom on both screens alongside the pinned Center Monitor `Focus` toggle, `D`-key calibration HUD, and smooth panel transitions
 - [ ] **Sprint 3 — Full Portfolio Content Population** *(Status: Upcoming)*
   - Populate structured content for Experience, Projects, Education, and Contact
   - Add links, tech stack metadata, research highlights, and interactive project/role detail cards inside the IDE views
