@@ -24,7 +24,8 @@ function getLondonClockSnapshot(date = new Date()) {
   const seconds = lookup(timeParts, 'second');
   const weekday = lookup(dateParts, 'weekday').toUpperCase();
   const day = lookup(dateParts, 'day');
-  const zoneName = lookup(dateParts, 'timeZoneName').toUpperCase();
+  const rawZone = lookup(dateParts, 'timeZoneName').toUpperCase();
+  const zoneName = rawZone.startsWith('GMT') ? 'GMT' : rawZone;
 
   return {
     hours,
