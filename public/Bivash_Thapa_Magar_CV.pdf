@@ -1,0 +1,98 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 2811 >> stream
+BT
+/F2 16 Tf
+1 0 0 1 50 785 Tm
+(BIVASH THAPA MAGAR) Tj
+/F1 10 Tf
+1 0 0 1 50 763.5 Tm
+(Software Engineer & AI Researcher | London, UK) Tj
+/F1 9 Tf
+1 0 0 1 50 748.0 Tm
+(Email: bivash43e@gmail.com  |  GitHub: github.com/Bivash43  |  LinkedIn: linkedin.com/in/bivash-magar-connect) Tj
+/F2 11 Tf
+1 0 0 1 50 722.0 Tm
+(PROFILE) Tj
+/F1 9.5 Tf
+1 0 0 1 50 705.5 Tm
+(Software Engineer specializing in high-throughput backend systems, event-driven architectures, and applied AI.) Tj
+/F1 9.5 Tf
+1 0 0 1 50 690.5 Tm
+(Previously delivered an 80% processing speedup on core banking systems for Grade A financial institutions.) Tj
+/F1 9.5 Tf
+1 0 0 1 50 675.5 Tm
+(Currently pursuing an MRes in Artificial Intelligence in Business in the UK; open to 2027 SWE/AI roles.) Tj
+/F2 11 Tf
+1 0 0 1 50 649.0 Tm
+(EXPERIENCE) Tj
+/F2 9.5 Tf
+1 0 0 1 50 632.5 Tm
+(Associate Software Engineer - AMNIL Technologies \\(04/2023 - 06/2025 | Lalitpur, Nepal\\)) Tj
+/F1 9 Tf
+1 0 0 1 50 617.5 Tm
+(- Architected and optimized Laravel/MySQL core banking systems for Grade A banks, reducing processing time by 80%.) Tj
+/F1 9 Tf
+1 0 0 1 50 603.0 Tm
+(- Built high-throughput RESTful APIs automating manual workflows with granular RBAC and regulatory compliance.) Tj
+/F2 9.5 Tf
+1 0 0 1 50 578.0 Tm
+(MRes AI Researcher - University of Hertfordshire \\(2025 - Present | UK\\)) Tj
+/F1 9 Tf
+1 0 0 1 50 563.0 Tm
+(- Researching explanation stability of SHAP and LIME under covariate drift \\(PSI\\) in credit risk models.) Tj
+/F2 11 Tf
+1 0 0 1 50 537.0 Tm
+(SELECTED PROJECTS) Tj
+/F2 9.5 Tf
+1 0 0 1 50 520.5 Tm
+(Project Sentinel \\(Java 21, Spring Boot, Kafka, Redis, XGBoost, MLflow, Docker\\)) Tj
+/F1 9 Tf
+1 0 0 1 50 505.5 Tm
+(- Real-time fraud detection pipeline with <5ms Redis velocity guard, 32-partition Kafka streams, Outbox + DLQ.) Tj
+/F2 9.5 Tf
+1 0 0 1 50 491.0 Tm
+(Agentic AI Assistant \\(Python 3.12, Ollama, Pydantic, Gmail OAuth, pytest, mypy\\)) Tj
+/F1 9 Tf
+1 0 0 1 50 476.0 Tm
+(- Local-first tool-calling personal assistant with strict read-only safety rails and max_steps=5 cap.) Tj
+/F2 9.5 Tf
+1 0 0 1 50 461.5 Tm
+(XAI Drift Audit \\(Python 3.12, SHAP, LIME, PSI, MLflow, Parquet\\)) Tj
+/F1 9 Tf
+1 0 0 1 50 446.5 Tm
+(- Reproducible MRes dissertation benchmark auditing credit explainability across 2015 vs 2016 LendingClub cohorts.) Tj
+/F2 11 Tf
+1 0 0 1 50 420.5 Tm
+(EDUCATION) Tj
+/F1 9.5 Tf
+1 0 0 1 50 404.0 Tm
+(MRes Artificial Intelligence in Business - University of Hertfordshire, UK \\(2025 - 2027 Expected\\)) Tj
+/F2 11 Tf
+1 0 0 1 50 377.5 Tm
+(TECHNICAL STACK) Tj
+/F1 9 Tf
+1 0 0 1 50 361.0 Tm
+(Python, Java 21 \\(Spring Boot\\), PHP \\(Laravel\\), JavaScript/React, Apache Kafka, Redis, PostgreSQL, MySQL,) Tj
+/F1 9 Tf
+1 0 0 1 50 346.5 Tm
+(XGBoost, SHAP, LIME, MLflow, Ollama, Docker, Prometheus, Grafana, GitHub Actions CI/CD, Linux.) Tj
+ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3259
+%%EOF
