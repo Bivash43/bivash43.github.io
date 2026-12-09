@@ -1,0 +1,1215 @@
+:root {
+  /* Core room & illustration palette */
+  --room-bg: #12151b;
+  --wall-top: #232730;
+  --wall-mid: #1d2028;
+  --wall-low: #171a21;
+  --desk-top: #15171d;
+  --desk-front: #0d0f14;
+  --desk-wood: #3d2d22;
+  --ink-line: #0c0e13;
+  --rim-warm: rgba(255, 224, 178, 0.22);
+  --rim-cool: rgba(164, 212, 245, 0.2);
+
+  /* IDE Dark Mode Surfaces */
+  --ide-bg: #0f131b;
+  --ide-chrome: #151a24;
+  --ide-sidebar: #121620;
+  --ide-surface: #181e2a;
+  --ide-border: rgba(148, 163, 184, 0.16);
+  --ide-border-syntax: rgba(94, 234, 212, 0.26);
+  --ide-text: #e6edf6;
+  --ide-text-muted: #8b98ab;
+  --ide-text-dim: #5e6b7e;
+
+  /* Syntax Accents (Warm amber, emerald, sky, coral — cohesive & crisp) */
+  --syn-teal: #5eead4;
+  --syn-sky: #7dd3fc;
+  --syn-amber: #f6c467;
+  --syn-green: #86efac;
+  --syn-coral: #fda4af;
+
+  /* Sticky Notes */
+  --note-yellow-top: #ebb534;
+  --note-yellow-body: #f5c851;
+  --note-yellow-low: #e4ae2c;
+  --note-yellow-ink: #1e1912;
+
+  --note-teal-top: #3e96a7;
+  --note-teal-body: #55b2c2;
+  --note-teal-low: #3e99aa;
+  --note-teal-ink: #0c1e24;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-note: 'Kalam', cursive;
+  --font-clock: 'Barlow Condensed', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--room-bg);
+  color: var(--ide-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Full-Viewport Studio Stage Container
+   ========================================================================== */
+
+.room-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 34%,
+      rgba(246, 198, 134, 0.08) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #1d2028 0%, #171a21 65%, #111318 66%, #0c0e13 100%);
+}
+
+.desk-stage-scaler {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  flex: 0 0 auto;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.desk-stage {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  overflow: visible;
+}
+
+/* Full-bleed SVG backdrop that overflows past 1600x900 into viewport margins */
+.room-backdrop-svg {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle film grain & vignette overlay across the entire viewport */
+.room-atmosphere-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(
+    ellipse 88% 85% at 50% 46%,
+    transparent 56%,
+    rgba(6, 8, 12, 0.42) 100%
+  );
+}
+
+/* ==========================================================================
+   Wall Top-Left: Headphones (Subtle Sway + Soft Rim Pulse)
+   ========================================================================== */
+
+.headphones-layer {
+  position: absolute;
+  left: 382px;
+  top: 146px;
+  width: 236px;
+  height: 222px;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.headphones-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.headphones-sway-group {
+  transform-origin: 118px 26px;
+  animation: headphoneSway 7.5s ease-in-out infinite;
+}
+
+.headphones-shadow-group {
+  transform-origin: 118px 26px;
+  animation: headphoneShadowSway 7.5s ease-in-out infinite;
+}
+
+.headphones-rim-pulse {
+  animation: softRimPulse 5.2s ease-in-out infinite;
+}
+
+@keyframes headphoneSway {
+  0%,
+  100% {
+    transform: rotate(-1.05deg);
+  }
+  50% {
+    transform: rotate(1.15deg);
+  }
+}
+
+@keyframes headphoneShadowSway {
+  0%,
+  100% {
+    transform: translate(6px, 8px) rotate(-0.85deg);
+  }
+  50% {
+    transform: translate(8px, 8px) rotate(0.95deg);
+  }
+}
+
+@keyframes softRimPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+/* ==========================================================================
+   Wall Top-Right: Sticky Notes Board
+   ========================================================================== */
+
+.sticky-board {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.sticky-note {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  border: 0;
+  padding: 13px 12px 11px;
+  border-radius: 2px 2px 3px 2px;
+  transform: rotate(var(--note-rot, 0deg));
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 240ms ease;
+  will-change: transform, box-shadow;
+  outline: none;
+}
+
+/* Subtle bottom-right curled paper shadow */
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid rgba(15, 18, 24, 0.52);
+  pointer-events: none;
+}
+
+/* Top adhesive strip tint */
+.sticky-note::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.09) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.sticky-note--nav {
+  width: 112px;
+  height: 98px;
+  cursor: pointer;
+  color: var(--note-yellow-ink);
+  background: linear-gradient(
+    158deg,
+    #fbd66b 0%,
+    var(--note-yellow-body) 46%,
+    var(--note-yellow-low) 100%
+  );
+  box-shadow:
+    0 2px 4px rgba(7, 9, 14, 0.38),
+    5px 9px 14px -3px rgba(6, 8, 13, 0.56),
+    inset 0 1px 0 rgba(255, 248, 220, 0.55);
+}
+
+.sticky-note--focus {
+  width: 128px;
+  height: 88px;
+  cursor: default;
+  color: var(--note-teal-ink);
+  background: linear-gradient(
+    158deg,
+    #6ec9d7 0%,
+    var(--note-teal-body) 48%,
+    var(--note-teal-low) 100%
+  );
+  box-shadow:
+    0 2px 4px rgba(7, 9, 14, 0.36),
+    5px 9px 14px -3px rgba(6, 8, 13, 0.54),
+    inset 0 1px 0 rgba(224, 252, 255, 0.45);
+}
+
+.sticky-note:hover,
+.sticky-note:focus-visible {
+  transform: translateY(-7px) rotate(0deg) scale(1.05);
+  z-index: 20;
+  filter: brightness(1.04);
+}
+
+.sticky-note--nav:hover,
+.sticky-note--nav:focus-visible {
+  box-shadow:
+    0 4px 8px rgba(7, 9, 14, 0.35),
+    10px 18px 24px -5px rgba(5, 7, 12, 0.68),
+    0 0 0 2px rgba(251, 214, 107, 0.45),
+    inset 0 1px 0 rgba(255, 250, 230, 0.7);
+}
+
+.sticky-note--focus:hover,
+.sticky-note--focus:focus-visible {
+  box-shadow:
+    0 4px 8px rgba(7, 9, 14, 0.35),
+    10px 18px 24px -5px rgba(5, 7, 12, 0.65),
+    0 0 0 2px rgba(110, 201, 215, 0.4),
+    inset 0 1px 0 rgba(230, 253, 255, 0.65);
+}
+
+.sticky-note__meta {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  line-height: 1;
+}
+
+.sticky-note__title {
+  font-family: var(--font-note);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.sticky-note--nav .sticky-note__title {
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.sticky-note--focus .sticky-note__title {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.sticky-note__doodle {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0.26;
+  margin-top: 4px;
+}
+
+.sticky-note__doodle span {
+  display: block;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.sticky-note__fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgba(0, 0, 0, 0.14) 50%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Desk Left: Angled Open Laptop + Live system_status.json IDE Panel
+   ========================================================================== */
+
+.laptop-station {
+  position: absolute;
+  left: 72px;
+  top: 372px;
+  width: 576px;
+  height: 438px;
+  z-index: 12;
+}
+
+.laptop-base-svg {
+  position: absolute;
+  inset: 0;
+  width: 576px;
+  height: 438px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Perspective-matched lid aligned squarely along the laptop hinge barrel */
+.laptop-lid-wrapper {
+  position: absolute;
+  left: 25px;
+  top: 20px;
+  width: 426px;
+  height: 248px;
+  perspective: 1180px;
+  z-index: 2;
+}
+
+.laptop-lid {
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  transform: rotateZ(-8.3deg) rotateY(14deg) rotateX(4deg) skewX(3deg);
+  background: linear-gradient(155deg, #252a34 0%, #161921 55%, #11131a 100%);
+  border-radius: 11px 11px 4px 4px;
+  border: 2px solid #0b0d12;
+  padding: 9px 10px 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 198, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    -10px 16px 28px rgba(5, 7, 11, 0.62);
+  position: relative;
+}
+
+.laptop-webcam {
+  position: absolute;
+  top: 3.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2b3240;
+  box-shadow: 0 0 0 1px #0c0e13;
+}
+
+.laptop-chin-mark {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.24em;
+  color: rgba(180, 192, 210, 0.34);
+  text-transform: uppercase;
+}
+
+.laptop-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(170deg, #111622 0%, #0c1018 100%);
+  border: 1px solid var(--ide-border-syntax);
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 24px rgba(125, 211, 252, 0.14),
+    inset 0 0 18px rgba(94, 234, 212, 0.04);
+  position: relative;
+}
+
+.laptop-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 38%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Desk Center: Primary Desktop Monitor + Live README.md IDE Panel
+   ========================================================================== */
+
+.monitor-station {
+  position: absolute;
+  left: 534px;
+  top: 334px;
+  width: 596px;
+  height: 368px;
+  z-index: 14;
+}
+
+.monitor-stand-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 596px;
+  height: 368px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.monitor-glow-halo {
+  position: absolute;
+  left: -24px;
+  top: -18px;
+  width: 644px;
+  height: 332px;
+  border-radius: 26px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(94, 234, 212, 0.14) 0%,
+    rgba(96, 165, 250, 0.09) 42%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  animation: screenGlowBreath 8s ease-in-out infinite;
+}
+
+@keyframes screenGlowBreath {
+  0%,
+  100% {
+    opacity: 0.76;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.monitor-frame {
+  position: relative;
+  width: 596px;
+  height: 302px;
+  background: linear-gradient(180deg, #242832 0%, #151820 14%, #101319 100%);
+  border-radius: 10px;
+  border: 2.2px solid #090b0f;
+  padding: 9px 9px 17px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 200, 0.18),
+    0 18px 36px rgba(4, 6, 10, 0.65);
+}
+
+.monitor-chin {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.monitor-brand {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.28em;
+  color: rgba(168, 180, 198, 0.36);
+  text-transform: uppercase;
+}
+
+.monitor-power-led {
+  position: absolute;
+  right: 16px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 6px rgba(110, 231, 183, 0.85);
+}
+
+.monitor-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--ide-bg);
+  border: 1px solid var(--ide-border-syntax);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow:
+    inset 0 0 28px rgba(56, 189, 248, 0.05),
+    0 0 18px rgba(94, 234, 212, 0.08);
+}
+
+.monitor-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.032) 0%,
+    transparent 34%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Shared IDE Chrome Components (Monitor & Laptop) */
+.ide-topbar {
+  height: 24px;
+  background: var(--ide-chrome);
+  border-bottom: 1px solid var(--ide-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+
+.ide-topbar--compact {
+  height: 20px;
+  padding: 0 8px;
+}
+
+.ide-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ide-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+
+.ide-dot--close {
+  background: #ef6f6c;
+}
+
+.ide-dot--min {
+  background: #eab854;
+}
+
+.ide-dot--max {
+  background: #5ec98f;
+}
+
+.ide-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  margin-right: auto;
+}
+
+.ide-tab {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ide-text-muted);
+  padding: 3px 8px;
+  border-radius: 3px 3px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ide-tab--active {
+  color: var(--ide-text);
+  background: var(--ide-bg);
+  border-top: 1.5px solid var(--syn-teal);
+  border-left: 1px solid var(--ide-border);
+  border-right: 1px solid var(--ide-border);
+}
+
+.ide-tab__icon {
+  color: var(--syn-sky);
+  font-weight: 600;
+}
+
+.ide-tab__icon--json {
+  color: var(--syn-amber);
+}
+
+.ide-topbar__path {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: #7c8ca3;
+}
+
+/* Monitor IDE Workspace Body */
+.monitor-ide-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.monitor-sidebar {
+  width: 122px;
+  background: var(--ide-sidebar);
+  border-right: 1px solid var(--ide-border);
+  padding: 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.monitor-sidebar__heading {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  color: #7d8da4;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  padding-left: 4px;
+}
+
+.monitor-file-item {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #a6b4c8;
+  padding: 3.5px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monitor-file-item--active {
+  background: rgba(94, 234, 212, 0.11);
+  color: var(--ide-text);
+  border-left: 2px solid var(--syn-teal);
+}
+
+.monitor-file-tag {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--syn-sky);
+  width: 14px;
+}
+
+.monitor-file-tag--amber {
+  color: var(--syn-amber);
+}
+
+.monitor-file-tag--green {
+  color: var(--syn-green);
+}
+
+.monitor-editor {
+  flex: 1;
+  padding: 13px 16px 10px 12px;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  background: radial-gradient(
+    circle at 86% 18%,
+    rgba(94, 234, 212, 0.065) 0%,
+    transparent 56%
+  );
+}
+
+.ide-gutter {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ide-text-dim);
+  text-align: right;
+  padding-top: 2px;
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+.monitor-readme {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.readme-kicker {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--syn-teal);
+  letter-spacing: 0.03em;
+}
+
+.readme-hero-title {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #f4f7fb;
+}
+
+.readme-hero-title .readme-hash {
+  font-family: var(--font-mono);
+  color: var(--syn-amber);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.readme-hero-role {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #c2d2e6;
+  letter-spacing: -0.01em;
+}
+
+.readme-meta-block {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.58;
+  color: var(--ide-text-muted);
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(21, 26, 36, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-left: 2px solid var(--syn-sky);
+}
+
+.readme-meta-key {
+  color: var(--syn-amber);
+}
+
+.readme-meta-val {
+  color: var(--ide-text);
+}
+
+.readme-meta-str {
+  color: var(--syn-green);
+}
+
+.readme-prompt-line {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #8b9db5;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.readme-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  background: var(--syn-teal);
+  animation: terminalBlink 1.15s steps(1, end) infinite;
+}
+
+@keyframes terminalBlink {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  53%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Laptop JSON Editor Body */
+.laptop-json-body {
+  flex: 1;
+  padding: 9px 11px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.json-card {
+  flex: 1;
+  background: rgba(20, 26, 37, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.json-code {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.56;
+  color: var(--ide-text-muted);
+  white-space: pre;
+}
+
+.json-key {
+  color: var(--syn-sky);
+}
+
+.json-str {
+  color: var(--syn-green);
+}
+
+.json-amber {
+  color: var(--syn-amber);
+}
+
+.json-brace {
+  color: var(--ide-text-dim);
+}
+
+.json-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--syn-green);
+  box-shadow: 0 0 6px rgba(134, 239, 172, 0.85);
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* Shared IDE Bottom Status Bar */
+.ide-statusbar {
+  height: 20px;
+  background: #131924;
+  border-top: 1px solid var(--ide-border);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: #9cb0c9;
+  flex-shrink: 0;
+}
+
+.ide-statusbar--compact {
+  height: 18px;
+  padding: 0 8px;
+  font-size: 8px;
+}
+
+.ide-statusbar__primary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d6e3f3;
+}
+
+.ide-statusbar__branch-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: var(--syn-teal);
+  flex-shrink: 0;
+}
+
+.ide-statusbar__right {
+  color: #7d8ea6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Below Center Monitor: Rectangular Black Digital Desk Clock
+   ========================================================================== */
+
+.desk-clock-layer {
+  position: absolute;
+  left: 751px;
+  top: 634px;
+  width: 162px;
+  height: 60px;
+  z-index: 18;
+}
+
+.desk-clock-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #1b1e26 0%, #0d0f14 26%, #07080c 100%);
+  border: 2px solid #050608;
+  padding: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 205, 0.16),
+    0 10px 22px rgba(3, 5, 9, 0.78),
+    0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.desk-clock-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  background: radial-gradient(
+    ellipse at 42% 50%,
+    #11151d 0%,
+    #07090d 72%,
+    #040507 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px 0 15px;
+  overflow: hidden;
+}
+
+/* Subtle glossy glass sweep */
+.desk-clock-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 42%
+  );
+  pointer-events: none;
+}
+
+.desk-clock-digits {
+  font-family: var(--font-clock);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #f8fbff;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 10px rgba(240, 248, 255, 0.45),
+    0 0 22px rgba(186, 230, 253, 0.22);
+  display: inline-flex;
+  align-items: center;
+}
+
+.desk-clock-colon {
+  display: inline-block;
+  margin: 0 1.5px;
+  transform: translateY(-2px);
+  transition: opacity 160ms ease;
+}
+
+.desk-clock-colon--dim {
+  opacity: 0.34;
+}
+
+.desk-clock-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: rgba(214, 226, 242, 0.72);
+  white-space: nowrap;
+}
+
+.desk-clock-zone {
+  color: rgba(125, 211, 252, 0.88);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Foreground Center-Right: Compact Mechanical Keyboard & Wireless Mouse
+   ========================================================================== */
+
+.keyboard-layer {
+  position: absolute;
+  left: 550px;
+  top: 704px;
+  width: 454px;
+  height: 134px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.keyboard-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mouse-layer {
+  position: absolute;
+  left: 1110px;
+  top: 734px;
+  width: 116px;
+  height: 100px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.mouse-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   Right of Monitor: White Mug with Red Lid + Rising Steam
+   ========================================================================== */
+
+.mug-layer {
+  position: absolute;
+  left: 1138px;
+  top: 536px;
+  width: 122px;
+  height: 196px;
+  z-index: 19;
+  pointer-events: none;
+}
+
+.mug-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.steam-wisp {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.steam-wisp--1 {
+  animation: steamRiseOne 4.2s ease-in-out infinite;
+}
+
+.steam-wisp--2 {
+  animation: steamRiseTwo 4.8s ease-in-out infinite 1.4s;
+}
+
+.steam-wisp--3 {
+  animation: steamRiseThree 4.5s ease-in-out infinite 2.7s;
+}
+
+@keyframes steamRiseOne {
+  0% {
+    transform: translate(0px, 14px) scaleY(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.56;
+  }
+  65% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate(-5px, -36px) scaleY(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRiseTwo {
+  0% {
+    transform: translate(0px, 16px) scaleY(0.72);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.48;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(6px, -40px) scaleY(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRiseThree {
+  0% {
+    transform: translate(0px, 12px) scaleY(0.75);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.44;
+  }
+  72% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate(-3px, -32px) scaleY(1.14);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Far Right Edge: PRS-Style Electric Guitar
+   ========================================================================== */
+
+.guitar-layer {
+  position: absolute;
+  left: 1296px;
+  top: 444px;
+  width: 304px;
+  height: 456px;
+  z-index: 22;
+  pointer-events: none;
+}
+
+.guitar-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .headphones-sway-group,
+  .headphones-shadow-group,
+  .headphones-rim-pulse,
+  .monitor-glow-halo,
+  .steam-wisp,
+  .readme-cursor {
+    animation: none;
+  }
+
+  .steam-wisp--1 {
+    opacity: 0.24;
+  }
+}
