@@ -634,6 +634,12 @@ export function DesktopMonitor({
                       ))}
                     </div>
 
+                    <ul className="detail-bullets">
+                      {activeProject.highlights.map((outcome, idx) => (
+                        <li key={idx}>{outcome}</li>
+                      ))}
+                    </ul>
+
                     <div className="detail-tags-wrap">
                       {activeProject.stack.map((tech) => (
                         <span key={tech} className="detail-stack-badge detail-stack-badge--amber">
@@ -658,6 +664,13 @@ export function DesktopMonitor({
                         {activeEducation.period}
                       </span>
                     </div>
+
+                    {activeEducation.honors && (
+                      <div className="detail-honors-badge">
+                        <span aria-hidden="true">&#9733;</span>
+                        <span>{activeEducation.honors}</span>
+                      </div>
+                    )}
 
                     <div className="detail-callout detail-callout--teal">
                       <span className="detail-callout__label">
