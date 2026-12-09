@@ -140,6 +140,12 @@ export function LaptopStation({
     [selectedExperienceId]
   );
 
+  const activeProject = useMemo(
+    () =>
+      PROJECTS.find((p) => p.id === selectedProjectId) || PROJECTS[0],
+    [selectedProjectId]
+  );
+
   const activeEducation = useMemo(
     () =>
       EDUCATION_ENTRIES.find((e) => e.id === selectedEducationId) ||
@@ -325,7 +331,7 @@ export function LaptopStation({
                     {'\n'}
                     <span className="json-brace">{'}'}</span>
                   </pre>
-                ) : (
+                ) : activeSection === 'projects' ? (
                   <pre className="json-code">
                     <span className="json-brace">{'{'}</span>
                     {'\n  '}
@@ -333,17 +339,57 @@ export function LaptopStation({
                     <span className="json-amber">&quot;{activeFile.name}&quot;</span>,
                     {'\n  '}
                     <span className="json-key">&quot;inspecting&quot;</span>:{' '}
-                    <span className="json-str">&quot;{activeTargetLabel}&quot;</span>,
+                    <span className="json-str">&quot;{activeProject.title}&quot;</span>,
+                    {'\n  '}
+                    <span className="json-key">&quot;status&quot;</span>:{' '}
+                    <span className="json-live-dot" aria-hidden="true" />
+                    <span className="json-str">&quot;{activeProject.status}&quot;</span>,
+                    {'\n  '}
+                    <span className="json-key">&quot;stack&quot;</span>:{' '}
+                    <span className="json-amber">
+                      [{activeProject.stack.slice(0, 5).map((s) => `"${s}"`).join(', ')}]
+                    </span>
+                    {'\n'}
+                    <span className="json-brace">{'}'}</span>
+                  </pre>
+                ) : activeSection === 'contact' ? (
+                  <pre className="json-code">
+                    <span className="json-brace">{'{'}</span>
+                    {'\n  '}
+                    <span className="json-key">&quot;active_file&quot;</span>:{' '}
+                    <span className="json-amber">&quot;{activeFile.name}&quot;</span>,
                     {'\n  '}
                     <span className="json-key">&quot;location&quot;</span>:{' '}
                     <span className="json-amber">&quot;{PROFILE.location}&quot;</span>,
                     {'\n  '}
-                    <span className="json-key">&quot;status&quot;</span>:{' '}
-                    <span className="json-live-dot" aria-hidden="true" />
-                    <span className="json-str">&quot;{PROFILE.availability}&quot;</span>,
+                    <span className="json-key">&quot;email&quot;</span>:{' '}
+                    <span className="json-str">&quot;{PROFILE.email}&quot;</span>,
                     {'\n  '}
-                    <span className="json-key">&quot;focus&quot;</span>:{' '}
-                    <span className="json-amber">[&quot;MRes XAI&quot;, &quot;Agents&quot;, &quot;Backend&quot;]</span>
+                    <span className="json-key">&quot;target_roles&quot;</span>:{' '}
+                    <span className="json-amber">
+                      [{PROFILE.targetRoles.map((r) => `"${r}"`).join(', ')}]
+                    </span>
+                    {'\n'}
+                    <span className="json-brace">{'}'}</span>
+                  </pre>
+                ) : (
+                  <pre className="json-code">
+                    <span className="json-brace">{'{'}</span>
+                    {'\n  '}
+                    <span className="json-key">&quot;location&quot;</span>:{' '}
+                    <span className="json-amber">&quot;{PROFILE.location}&quot;</span>,
+                    {'\n  '}
+                    <span className="json-key">&quot;program&quot;</span>:{' '}
+                    <span className="json-str">&quot;{PROFILE.program}&quot;</span>,
+                    {'\n  '}
+                    <span className="json-key">&quot;dissertation&quot;</span>:{' '}
+                    <span className="json-str">&quot;{PROFILE.dissertationFocus}&quot;</span>,
+                    {'\n  '}
+                    <span className="json-key">&quot;target_roles&quot;</span>:{' '}
+                    <span className="json-live-dot" aria-hidden="true" />
+                    <span className="json-amber">
+                      [{PROFILE.targetRoles.map((r) => `"${r}"`).join(', ')}]
+                    </span>
                     {'\n'}
                     <span className="json-brace">{'}'}</span>
                   </pre>
