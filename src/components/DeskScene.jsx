@@ -7,13 +7,17 @@ import { CoffeeMugOverlay } from './CoffeeMugOverlay';
 import { HeadphonesOverlay } from './HeadphonesOverlay';
 import { GuitarOverlay } from './GuitarOverlay';
 import { DeskPropsOverlay } from './DeskPropsOverlay';
+import {
+  EDUCATION_ENTRIES,
+  EXPERIENCE_ROLES,
+  PROFILE,
+  PROJECTS,
+} from '../data/portfolioData';
 
 const STAGE_WIDTH = 1024;
 const STAGE_HEIGHT = 768;
 const FOCAL_Y = 336;
 const MIN_VISIBLE_PHOTO_HEIGHT = 576;
-const DWELL_ZOOM_MS = 800;
-const LEAVE_GRACE_MS = 140;
 
 function computeStageTransform() {
   if (typeof window === 'undefined') {
@@ -86,37 +90,26 @@ export function DeskScene() {
   const [layout, setLayout] = useState(computeStageTransform);
   const [peekingScreen, setPeekingScreen] = useState(null);
   const [zoomedScreen, setZoomedScreen] = useState(null);
+  const [calibrationMode, setCalibrationMode] = useState(false);
 
-  const zoomedScreenRef = useRef(null);
-  const activeZonesRef = useRef({
-    laptop: { sensor: false, screen: false },
-    monitor: { sensor: false, screen: false },
-  });
-  const dwellTimerRef = useRef(null);
-  const leaveTimerRef = useRef(null);
+  // Dual-screen Master-Detail Navigation State
+  const [activeSection, setActiveSection] = useState('home');
+  const [selectedExperienceId, setSelectedExperienceId] = useState(
+    EXPERIENCE_ROLES[0].id
+  );
+  const [projectFilter, setProjectFilter] = useState('All');
+  const [selectedProjectId, setSelectedProjectId] = useState(PROJECTS[0].id);
+  const [selectedEducationId, setSelectedEducationId] = useState(
+    EDUCATION_ENTRIES[0].id
+  );
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  useEffect(() => {
-    zoomedScreenRef.current = zoomedScreen;
-  }, [zoomedScreen]);
-
-  const clearTimers = useCallback(() => {
-    if (dwellTimerRef.current) {
-      window.clearTimeout(dwellTimerRef.current);
-      dwellTimerRef.current = null;
-    }
-    if (leaveTimerRef.current) {
-      window.clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
-    }
-  }, []);
+  const copyTimerRef = useRef(null);
 
   const dismissZoom = useCallback(() => {
-    clearTimers();
-    activeZonesRef.current.laptop = { sensor: false, screen: false };
-    activeZonesRef.current.monitor = { sensor: false, screen: false };
     setPeekingScreen(null);
     setZoomedScreen(null);
-  }, [clearTimers]);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -132,6 +125,17 @@ export function DeskScene() {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         dismissZoom();
+        return;
+      }
+
+      const tag = event.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+
+      // Preserve D-key calibration HUD toggle
+      if (event.key === 'd' || event.key === 'D') {
+        setCalibrationMode((prev) => !prev);
       }
     };
 
@@ -140,91 +144,87 @@ export function DeskScene() {
   }, [dismissZoom]);
 
   useEffect(() => {
-    return () => clearTimers();
-  }, [clearTimers]);
-
-  const handleScreenEnter = useCallback((screenId, zone) => {
-    if (leaveTimerRef.current) {
-      window.clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
-    }
-
-    activeZonesRef.current[screenId][zone] = true;
-
-    // If this screen is already zoomed, keep it open without restarting dwell
-    if (zoomedScreenRef.current === screenId) {
-      return;
-    }
-
-    // Do not steal focus while another screen is actively zoomed
-    if (zoomedScreenRef.current && zoomedScreenRef.current !== screenId) {
-      return;
-    }
-
-    // Stage 1: Immediate gentle hover pop so the screen feels interactable
-    setPeekingScreen(screenId);
-
-    // Stage 2: Only zoom into center after intentional hover dwell
-    if (dwellTimerRef.current) {
-      window.clearTimeout(dwellTimerRef.current);
-    }
-
-    dwellTimerRef.current = window.setTimeout(() => {
-      const latestZones = activeZonesRef.current[screenId];
-      if (latestZones.screen || latestZones.sensor) {
-        setZoomedScreen(screenId);
-        setPeekingScreen(null);
+    return () => {
+      if (copyTimerRef.current) {
+        window.clearTimeout(copyTimerRef.current);
       }
-      dwellTimerRef.current = null;
-    }, DWELL_ZOOM_MS);
+    };
   }, []);
 
-  const handleScreenLeave = useCallback((screenId, zone) => {
-    activeZonesRef.current[screenId][zone] = false;
+  const handleScreenEnter = useCallback((screenId) => {
+    setPeekingScreen((current) => {
+      if (zoomedScreen) return null;
+      return current === screenId ? current : screenId;
+    });
+  }, [zoomedScreen]);
 
-    const zones = activeZonesRef.current[screenId];
-    if (zones.sensor || zones.screen) {
-      return;
-    }
-
-    // Cancel pending dwell immediately so sweeping across never triggers zoom
-    if (dwellTimerRef.current) {
-      window.clearTimeout(dwellTimerRef.current);
-      dwellTimerRef.current = null;
-    }
-
-    // Clear gentle hover pop immediately when moving off a resting screen
+  const handleScreenLeave = useCallback((screenId) => {
     setPeekingScreen((current) => (current === screenId ? null : current));
+  }, []);
 
-    // If currently zoomed, allow a short grace period before gliding back to the desk
-    if (zoomedScreenRef.current === screenId) {
-      if (leaveTimerRef.current) {
-        window.clearTimeout(leaveTimerRef.current);
-      }
+  const handleToggleZoom = useCallback((screenId) => {
+    setPeekingScreen(null);
+    setZoomedScreen((current) => (current === screenId ? null : screenId));
+  }, []);
 
-      leaveTimerRef.current = window.setTimeout(() => {
-        const latestZones = activeZonesRef.current[screenId];
-        if (!latestZones.sensor && !latestZones.screen) {
-          setZoomedScreen((current) => (current === screenId ? null : current));
-        }
-        leaveTimerRef.current = null;
-      }, LEAVE_GRACE_MS);
+  const handleSelectSection = useCallback((sectionId) => {
+    setActiveSection(sectionId);
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    setActiveSection('home');
+  }, []);
+
+  const handleSelectProjectFilter = useCallback((filter) => {
+    setProjectFilter(filter);
+    const matching =
+      filter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.categories.includes(filter));
+    if (matching.length > 0) {
+      setSelectedProjectId((current) =>
+        matching.some((p) => p.id === current) ? current : matching[0].id
+      );
     }
   }, []);
 
-  const handleScreenActivate = useCallback((screenId) => {
-    if (dwellTimerRef.current) {
-      window.clearTimeout(dwellTimerRef.current);
-      dwellTimerRef.current = null;
+  const handleSelectFocusNote = useCallback((note) => {
+    setActiveSection(note.targetSection);
+    if (note.targetSection === 'projects' && note.targetItemId) {
+      setProjectFilter('All');
+      setSelectedProjectId(note.targetItemId);
+    } else if (note.targetSection === 'education' && note.targetItemId) {
+      setSelectedEducationId(note.targetItemId);
     }
-    if (leaveTimerRef.current) {
-      window.clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
+  }, []);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(PROFILE.email);
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = PROFILE.email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+    } catch {
+      // Fallback gracefully if clipboard permission is restricted
     }
 
-    activeZonesRef.current[screenId].screen = true;
-    setPeekingScreen(null);
-    setZoomedScreen(screenId);
+    setCopiedEmail(true);
+    if (copyTimerRef.current) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+      copyTimerRef.current = null;
+    }, 2200);
   }, []);
 
   const getScreenMode = (screenId) => {
@@ -234,7 +234,12 @@ export function DeskScene() {
   };
 
   return (
-    <div className="desk-viewport" id="desk-portfolio-stage">
+    <div
+      className={`desk-viewport ${
+        calibrationMode ? 'desk-viewport--calibration' : ''
+      }`}
+      id="desk-portfolio-stage"
+    >
       {/* Native-resolution full-bleed desk photo (sized directly in viewport pixels to avoid CSS scale blur) */}
       <div
         className="desk-photo-layer"
@@ -275,26 +280,63 @@ export function DeskScene() {
 
         {/* Interactive Perspective-Aligned Overlays */}
         <HeadphonesOverlay />
-        <StickyNotesBoard />
+        <StickyNotesBoard
+          activeSection={activeSection}
+          selectedProjectId={selectedProjectId}
+          selectedEducationId={selectedEducationId}
+          onSelectSection={handleSelectSection}
+          onSelectFocusNote={handleSelectFocusNote}
+        />
         <LaptopStation
           viewMode={getScreenMode('laptop')}
           viewportMetrics={layout.viewportMetrics}
-          onZoneEnter={handleScreenEnter}
-          onZoneLeave={handleScreenLeave}
-          onActivate={handleScreenActivate}
+          activeSection={activeSection}
+          selectedExperienceId={selectedExperienceId}
+          projectFilter={projectFilter}
+          selectedProjectId={selectedProjectId}
+          selectedEducationId={selectedEducationId}
+          copiedEmail={copiedEmail}
+          onSelectSection={handleSelectSection}
+          onSelectExperience={setSelectedExperienceId}
+          onSelectProjectFilter={handleSelectProjectFilter}
+          onSelectProject={setSelectedProjectId}
+          onSelectEducation={setSelectedEducationId}
+          onCopyEmail={handleCopyEmail}
+          onScreenEnter={() => handleScreenEnter('laptop')}
+          onScreenLeave={() => handleScreenLeave('laptop')}
+          onToggleZoom={() => handleToggleZoom('laptop')}
         />
         <DesktopMonitor
           viewMode={getScreenMode('monitor')}
           viewportMetrics={layout.viewportMetrics}
-          onZoneEnter={handleScreenEnter}
-          onZoneLeave={handleScreenLeave}
-          onActivate={handleScreenActivate}
+          activeSection={activeSection}
+          selectedExperienceId={selectedExperienceId}
+          selectedProjectId={selectedProjectId}
+          selectedEducationId={selectedEducationId}
+          copiedEmail={copiedEmail}
+          onSelectSection={handleSelectSection}
+          onGoHome={handleGoHome}
+          onCopyEmail={handleCopyEmail}
+          onScreenEnter={() => handleScreenEnter('monitor')}
+          onScreenLeave={() => handleScreenLeave('monitor')}
+          onToggleZoom={() => handleToggleZoom('monitor')}
         />
         <DeskClock />
         <CoffeeMugOverlay />
         <DeskPropsOverlay />
         <GuitarOverlay />
       </div>
+
+      {/* Optional D-key calibration HUD */}
+      {calibrationMode && (
+        <div className="calibration-hud" role="status">
+          <span>CALIBRATION MODE (D to exit)</span>
+          <span>
+            scale={layout.scale.toFixed(3)} &bull; offset=({Math.round(layout.offsetX)},{' '}
+            {Math.round(layout.offsetY)}) &bull; tab={activeSection}
+          </span>
+        </div>
+      )}
 
       {/* Cinematic subtle outer room vignette */}
       <div className="room-atmosphere-overlay" aria-hidden="true" />
