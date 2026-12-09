@@ -18,6 +18,8 @@ const STAGE_WIDTH = 1024;
 const STAGE_HEIGHT = 768;
 const FOCAL_Y = 336;
 const MIN_VISIBLE_PHOTO_HEIGHT = 576;
+const DWELL_ZOOM_MS = 800;
+const LEAVE_GRACE_MS = 140;
 
 function computeStageTransform() {
   if (typeof window === 'undefined') {
@@ -90,6 +92,7 @@ export function DeskScene() {
   const [layout, setLayout] = useState(computeStageTransform);
   const [peekingScreen, setPeekingScreen] = useState(null);
   const [zoomedScreen, setZoomedScreen] = useState(null);
+  const [pinnedZoomScreen, setPinnedZoomScreen] = useState(null);
   const [calibrationMode, setCalibrationMode] = useState(false);
 
   // Dual-screen Master-Detail Navigation State
@@ -104,12 +107,45 @@ export function DeskScene() {
   );
   const [copiedEmail, setCopiedEmail] = useState(false);
 
+  const zoomedScreenRef = useRef(null);
+  const pinnedZoomRef = useRef(null);
+  const activeZonesRef = useRef({
+    laptop: { sensor: false, screen: false },
+    monitor: { sensor: false, screen: false },
+  });
+  const dwellTimerRef = useRef(null);
+  const leaveTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
 
+  useEffect(() => {
+    zoomedScreenRef.current = zoomedScreen;
+  }, [zoomedScreen]);
+
+  useEffect(() => {
+    pinnedZoomRef.current = pinnedZoomScreen;
+  }, [pinnedZoomScreen]);
+
+  const clearHoverTimers = useCallback(() => {
+    if (dwellTimerRef.current) {
+      window.clearTimeout(dwellTimerRef.current);
+      dwellTimerRef.current = null;
+    }
+    if (leaveTimerRef.current) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+  }, []);
+
   const dismissZoom = useCallback(() => {
+    clearHoverTimers();
+    activeZonesRef.current.laptop = { sensor: false, screen: false };
+    activeZonesRef.current.monitor = { sensor: false, screen: false };
+    zoomedScreenRef.current = null;
+    pinnedZoomRef.current = null;
     setPeekingScreen(null);
     setZoomedScreen(null);
-  }, []);
+    setPinnedZoomScreen(null);
+  }, [clearHoverTimers]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -145,27 +181,113 @@ export function DeskScene() {
 
   useEffect(() => {
     return () => {
+      clearHoverTimers();
       if (copyTimerRef.current) {
         window.clearTimeout(copyTimerRef.current);
       }
     };
+  }, [clearHoverTimers]);
+
+  const handleScreenEnter = useCallback((screenId, zone) => {
+    if (leaveTimerRef.current) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+
+    activeZonesRef.current[screenId][zone] = true;
+
+    // If this screen is already zoomed, keep it open without restarting dwell
+    if (zoomedScreenRef.current === screenId) {
+      return;
+    }
+
+    // Do not steal focus while another screen is actively zoomed
+    if (zoomedScreenRef.current && zoomedScreenRef.current !== screenId) {
+      return;
+    }
+
+    // Stage 1: Immediate gentle hover pop so the screen feels interactable
+    setPeekingScreen(screenId);
+
+    // Stage 2: Smoothly glide to center after intentional hover dwell
+    if (dwellTimerRef.current) {
+      window.clearTimeout(dwellTimerRef.current);
+    }
+
+    dwellTimerRef.current = window.setTimeout(() => {
+      const latestZones = activeZonesRef.current[screenId];
+      if (latestZones.screen || latestZones.sensor) {
+        zoomedScreenRef.current = screenId;
+        setZoomedScreen(screenId);
+        setPeekingScreen(null);
+      }
+      dwellTimerRef.current = null;
+    }, DWELL_ZOOM_MS);
   }, []);
 
-  const handleScreenEnter = useCallback((screenId) => {
-    setPeekingScreen((current) => {
-      if (zoomedScreen) return null;
-      return current === screenId ? current : screenId;
-    });
-  }, [zoomedScreen]);
+  const handleScreenLeave = useCallback((screenId, zone) => {
+    activeZonesRef.current[screenId][zone] = false;
 
-  const handleScreenLeave = useCallback((screenId) => {
+    const zones = activeZonesRef.current[screenId];
+    if (zones.sensor || zones.screen) {
+      return;
+    }
+
+    // Cancel pending dwell immediately so quick cursor sweeps never trigger zoom
+    if (dwellTimerRef.current) {
+      window.clearTimeout(dwellTimerRef.current);
+      dwellTimerRef.current = null;
+    }
+
     setPeekingScreen((current) => (current === screenId ? null : current));
+
+    // If zoomed via hover dwell (not pinned by Focus button), glide back smoothly on leave
+    if (
+      zoomedScreenRef.current === screenId &&
+      pinnedZoomRef.current !== screenId
+    ) {
+      if (leaveTimerRef.current) {
+        window.clearTimeout(leaveTimerRef.current);
+      }
+
+      leaveTimerRef.current = window.setTimeout(() => {
+        const latestZones = activeZonesRef.current[screenId];
+        if (
+          !latestZones.sensor &&
+          !latestZones.screen &&
+          pinnedZoomRef.current !== screenId
+        ) {
+          if (zoomedScreenRef.current === screenId) {
+            zoomedScreenRef.current = null;
+          }
+          setZoomedScreen((current) => (current === screenId ? null : current));
+        }
+        leaveTimerRef.current = null;
+      }, LEAVE_GRACE_MS);
+    }
   }, []);
 
-  const handleToggleZoom = useCallback((screenId) => {
-    setPeekingScreen(null);
-    setZoomedScreen((current) => (current === screenId ? null : screenId));
-  }, []);
+  const handleToggleZoom = useCallback(
+    (screenId) => {
+      clearHoverTimers();
+      setPeekingScreen(null);
+
+      if (zoomedScreenRef.current === screenId) {
+        activeZonesRef.current[screenId] = { sensor: false, screen: false };
+        zoomedScreenRef.current = null;
+        pinnedZoomRef.current = null;
+        setZoomedScreen(null);
+        setPinnedZoomScreen(null);
+      } else {
+        activeZonesRef.current[screenId].screen = true;
+        zoomedScreenRef.current = screenId;
+        pinnedZoomRef.current = screenId;
+        setZoomedScreen(screenId);
+        setPinnedZoomScreen(screenId);
+      }
+    },
+    [clearHoverTimers]
+  );
 
   const handleSelectSection = useCallback((sectionId) => {
     setActiveSection(sectionId);
@@ -292,18 +414,11 @@ export function DeskScene() {
           viewportMetrics={layout.viewportMetrics}
           activeSection={activeSection}
           selectedExperienceId={selectedExperienceId}
-          projectFilter={projectFilter}
           selectedProjectId={selectedProjectId}
           selectedEducationId={selectedEducationId}
-          copiedEmail={copiedEmail}
           onSelectSection={handleSelectSection}
-          onSelectExperience={setSelectedExperienceId}
-          onSelectProjectFilter={handleSelectProjectFilter}
-          onSelectProject={setSelectedProjectId}
-          onSelectEducation={setSelectedEducationId}
-          onCopyEmail={handleCopyEmail}
-          onScreenEnter={() => handleScreenEnter('laptop')}
-          onScreenLeave={() => handleScreenLeave('laptop')}
+          onZoneEnter={handleScreenEnter}
+          onZoneLeave={handleScreenLeave}
           onToggleZoom={() => handleToggleZoom('laptop')}
         />
         <DesktopMonitor
@@ -311,14 +426,18 @@ export function DeskScene() {
           viewportMetrics={layout.viewportMetrics}
           activeSection={activeSection}
           selectedExperienceId={selectedExperienceId}
+          projectFilter={projectFilter}
           selectedProjectId={selectedProjectId}
           selectedEducationId={selectedEducationId}
           copiedEmail={copiedEmail}
-          onSelectSection={handleSelectSection}
           onGoHome={handleGoHome}
+          onSelectExperience={setSelectedExperienceId}
+          onSelectProjectFilter={handleSelectProjectFilter}
+          onSelectProject={setSelectedProjectId}
+          onSelectEducation={setSelectedEducationId}
           onCopyEmail={handleCopyEmail}
-          onScreenEnter={() => handleScreenEnter('monitor')}
-          onScreenLeave={() => handleScreenLeave('monitor')}
+          onZoneEnter={handleScreenEnter}
+          onZoneLeave={handleScreenLeave}
           onToggleZoom={() => handleToggleZoom('monitor')}
         />
         <DeskClock />
