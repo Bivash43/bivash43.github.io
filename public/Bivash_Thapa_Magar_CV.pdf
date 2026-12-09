@@ -4,83 +4,101 @@
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
-6 0 obj << /Length 2811 >> stream
+6 0 obj << /Length 4086 >> stream
 BT
 /F2 16 Tf
-1 0 0 1 50 785 Tm
+1 0 0 1 46 795 Tm
 (BIVASH THAPA MAGAR) Tj
 /F1 10 Tf
-1 0 0 1 50 763.5 Tm
+1 0 0 1 46 774.2 Tm
 (Software Engineer & AI Researcher | London, UK) Tj
 /F1 9 Tf
-1 0 0 1 50 748.0 Tm
-(Email: bivash43e@gmail.com  |  GitHub: github.com/Bivash43  |  LinkedIn: linkedin.com/in/bivash-magar-connect) Tj
+1 0 0 1 46 759.4000000000001 Tm
+(Email: bivash43e@gmail.com | GitHub: github.com/Bivash43 | LinkedIn: linkedin.com/in/bivash-magar-connect) Tj
 /F2 11 Tf
-1 0 0 1 50 722.0 Tm
+1 0 0 1 46 735.8000000000002 Tm
 (PROFILE) Tj
-/F1 9.5 Tf
-1 0 0 1 50 705.5 Tm
-(Software Engineer specializing in high-throughput backend systems, event-driven architectures, and applied AI.) Tj
-/F1 9.5 Tf
-1 0 0 1 50 690.5 Tm
-(Previously delivered an 80% processing speedup on core banking systems for Grade A financial institutions.) Tj
-/F1 9.5 Tf
-1 0 0 1 50 675.5 Tm
-(Currently pursuing an MRes in Artificial Intelligence in Business in the UK; open to 2027 SWE/AI roles.) Tj
+/F1 9 Tf
+1 0 0 1 46 720.0000000000002 Tm
+(Software Engineer and AI Researcher based in London, UK pursuing an MRes in Artificial Intelligence in Business) Tj
+/F1 9 Tf
+1 0 0 1 46 706.2000000000003 Tm
+(at Hertfordshire Business School \\(University of Hertfordshire, expected Sep 2027\\), with 2+ years of prior SWE) Tj
+/F1 9 Tf
+1 0 0 1 46 692.4000000000003 Tm
+(experience in Kathmandu focusing on Python, backend/AI systems, and trustworthy ML. Target: 2027 SWE/AI/MLOps.) Tj
 /F2 11 Tf
-1 0 0 1 50 649.0 Tm
+1 0 0 1 46 668.8000000000004 Tm
 (EXPERIENCE) Tj
 /F2 9.5 Tf
-1 0 0 1 50 632.5 Tm
-(Associate Software Engineer - AMNIL Technologies \\(04/2023 - 06/2025 | Lalitpur, Nepal\\)) Tj
+1 0 0 1 46 653.0000000000005 Tm
+(Associate Software Engineer - AMNIL Technologies Pvt. Ltd. \\(04/2023 - 06/2025 | Kathmandu/Lalitpur, Nepal\\)) Tj
 /F1 9 Tf
-1 0 0 1 50 617.5 Tm
-(- Architected and optimized Laravel/MySQL core banking systems for Grade A banks, reducing processing time by 80%.) Tj
+1 0 0 1 46 638.7000000000005 Tm
+(- Engineered Laravel & MySQL core banking backends for Grade A banks, achieving an 80% processing speedup.) Tj
 /F1 9 Tf
-1 0 0 1 50 603.0 Tm
-(- Built high-throughput RESTful APIs automating manual workflows with granular RBAC and regulatory compliance.) Tj
+1 0 0 1 46 624.9000000000005 Tm
+(- Built secure RESTful APIs, automated institutional workflows, and enforced RBAC & financial compliance.) Tj
 /F2 9.5 Tf
-1 0 0 1 50 578.0 Tm
-(MRes AI Researcher - University of Hertfordshire \\(2025 - Present | UK\\)) Tj
+1 0 0 1 46 611.1000000000006 Tm
+(MRes AI Researcher - Hertfordshire Business School, Univ. of Hertfordshire \\(09/2025 - Present | UK\\)) Tj
 /F1 9 Tf
-1 0 0 1 50 563.0 Tm
-(- Researching explanation stability of SHAP and LIME under covariate drift \\(PSI\\) in credit risk models.) Tj
+1 0 0 1 46 596.8000000000006 Tm
+(- 7BUS2256 Independent Major Research Project: auditing LIME & SHAP stability under temporal drift in credit models.) Tj
+/F1 9 Tf
+1 0 0 1 46 583.0000000000007 Tm
+(- Awarded High Achiever Commendation in module 7BUS2258.) Tj
+/F2 9.5 Tf
+1 0 0 1 46 569.2000000000007 Tm
+(Intern Software Engineer - AMNIL Technologies Pvt. Ltd. \\(Pre-04/2023 | Kathmandu/Lalitpur, Nepal\\)) Tj
+/F1 9 Tf
+1 0 0 1 46 554.9000000000008 Tm
+(- Built PHP/Laravel MVC features, RESTful APIs, authentication systems, and interactive JavaScript UI.) Tj
 /F2 11 Tf
-1 0 0 1 50 537.0 Tm
+1 0 0 1 46 531.3000000000009 Tm
 (SELECTED PROJECTS) Tj
 /F2 9.5 Tf
-1 0 0 1 50 520.5 Tm
-(Project Sentinel \\(Java 21, Spring Boot, Kafka, Redis, XGBoost, MLflow, Docker\\)) Tj
+1 0 0 1 46 515.5000000000009 Tm
+(XAI Drift Audit \\(Python, SHAP, LIME, PSI, MLflow, Parquet, uv, pytest, mypy\\)) Tj
 /F1 9 Tf
-1 0 0 1 50 505.5 Tm
-(- Real-time fraud detection pipeline with <5ms Redis velocity guard, 32-partition Kafka streams, Outbox + DLQ.) Tj
+1 0 0 1 46 501.2000000000009 Tm
+(- Reproducible MRes credit default explainability and temporal drift benchmark across 2015 vs 2016 cohorts.) Tj
 /F2 9.5 Tf
-1 0 0 1 50 491.0 Tm
-(Agentic AI Assistant \\(Python 3.12, Ollama, Pydantic, Gmail OAuth, pytest, mypy\\)) Tj
+1 0 0 1 46 487.4000000000009 Tm
+(Agentic AI Assistant \\(Python 3.12, Ollama, Pydantic, Gmail API, OAuth 2.0\\)) Tj
 /F1 9 Tf
-1 0 0 1 50 476.0 Tm
+1 0 0 1 46 473.1000000000009 Tm
 (- Local-first tool-calling personal assistant with strict read-only safety rails and max_steps=5 cap.) Tj
 /F2 9.5 Tf
-1 0 0 1 50 461.5 Tm
-(XAI Drift Audit \\(Python 3.12, SHAP, LIME, PSI, MLflow, Parquet\\)) Tj
+1 0 0 1 46 459.30000000000086 Tm
+(Calendar & Timetable Automation \\(Python, ICS/Calendar Sync, Europe/London DST\\)) Tj
 /F1 9 Tf
-1 0 0 1 50 446.5 Tm
-(- Reproducible MRes dissertation benchmark auditing credit explainability across 2015 vs 2016 LendingClub cohorts.) Tj
+1 0 0 1 46 445.00000000000085 Tm
+(- Automated academic schedule parser and idempotent conflict-checked calendar synchronization utility.) Tj
+/F2 9.5 Tf
+1 0 0 1 46 431.20000000000084 Tm
+(Project Sentinel \\(Java, Spring Boot, Apache Kafka, Redis, PostgreSQL, XGBoost, Docker\\)) Tj
+/F1 9 Tf
+1 0 0 1 46 416.90000000000083 Tm
+(- Real-time fraud detection pipeline with <5ms Redis velocity guard, 32-partition Kafka, Prometheus & Grafana.) Tj
 /F2 11 Tf
-1 0 0 1 50 420.5 Tm
+1 0 0 1 46 393.3000000000008 Tm
 (EDUCATION) Tj
-/F1 9.5 Tf
-1 0 0 1 50 404.0 Tm
-(MRes Artificial Intelligence in Business - University of Hertfordshire, UK \\(2025 - 2027 Expected\\)) Tj
-/F2 11 Tf
-1 0 0 1 50 377.5 Tm
-(TECHNICAL STACK) Tj
+/F2 9 Tf
+1 0 0 1 46 377.5000000000008 Tm
+(MRes Artificial Intelligence in Business - Hertfordshire Business School, Univ. of Hertfordshire \\(09/2025 - 09/2027\\)) Tj
+/F1 8.5 Tf
+1 0 0 1 46 363.7000000000008 Tm
+(  7BUS2256 Independent Major Research Project | High Achiever Commendation in 7BUS2258) Tj
 /F1 9 Tf
-1 0 0 1 50 361.0 Tm
-(Python, Java 21 \\(Spring Boot\\), PHP \\(Laravel\\), JavaScript/React, Apache Kafka, Redis, PostgreSQL, MySQL,) Tj
+1 0 0 1 46 350.4000000000008 Tm
+(Bachelor of Computer Applications - Thames International College, Kathmandu \\(07/2019 - 06/2024 | GPA: 3.25/4.0\\)) Tj
 /F1 9 Tf
-1 0 0 1 50 346.5 Tm
-(XGBoost, SHAP, LIME, MLflow, Ollama, Docker, Prometheus, Grafana, GitHub Actions CI/CD, Linux.) Tj
+1 0 0 1 46 336.60000000000076 Tm
+(Intermediate in Science \\(+2\\) - PRIME COLLEGE, Kathmandu \\(05/2017 - 05/2019 | GPA: 2.92/4.0\\)) Tj
+/F1 9 Tf
+1 0 0 1 46 322.80000000000075 Tm
+(Secondary Education Examination \\(SEE\\) - Kathmandu Model School, Kathmandu \\(01/2017 | GPA: 3.35/4.0\\)) Tj
 ET
 endstream endobj
 xref
@@ -94,5 +112,5 @@ xref
 0000000396 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-3259
+4534
 %%EOF
