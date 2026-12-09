@@ -48,12 +48,13 @@ An interactive developer portfolio for **Bivash Thapa Magar** (*Software Enginee
 
 ## Sprint Status Checklist
 
-- [ ] **Sprint 1 — Realistic Desk Base, Clock, Mug Steam & IDE Screen Frames** *(Status: In Progress / Review)*
-  - Transition stage to realistic full-bleed `IMG_3005.jpg` desk photo with perspective-aligned HTML/CSS overlays
+- [x] **Sprint 1 — Realistic Desk Base, Clock, Mug Steam & IDE Screen Frames** *(Status: Completed)*
+  - Transition stage to realistic full-bleed `IMG_3005.jpg` studio-lit desk photo with perspective-aligned HTML/CSS overlays
   - Live ticking `Europe/London` `HH:MM` digital clock beneath monitor
-  - Subtle looping steam animation above the red-lid coffee mug
-  - Dark-mode IDE screen frames on left laptop and center monitor (`main* • Python • London, UK`)
-  - Responsive desktop scaling with zero horizontal scroll
+  - Repositioned red-lid coffee mug with subtle looping steam animation and interactive edge glow
+  - Linux-themed dark-mode IDE screen frames on left laptop and center monitor (`main* • Python • London, UK`) with two-stage hover peek and delayed/click centered focus zoom
+  - Interactive silhouette edge-glow overlays for repositioned wall headphones, PRS electric guitar, mechanical keyboard, wireless mouse, desk sticky note pad, and enlarged ring
+  - Responsive desktop scaling with native-resolution photo rendering and zero horizontal scroll
 - [ ] **Sprint 2 — Sticky-Note Navigation & Dual-Screen Master–Detail Logic** *(Status: Upcoming)*
   - Wire the 4 yellow sticky notes (`Experience`, `Projects`, `Education`, `Contact`) to shared navigation state
   - Sync left laptop index/timeline selector with center desktop monitor detail pane
