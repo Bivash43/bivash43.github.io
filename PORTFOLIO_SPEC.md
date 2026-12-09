@@ -60,9 +60,9 @@ An interactive developer portfolio for **Bivash Thapa Magar** (*Software Enginee
   - Wire the 3 teal/blue live focus sticky notes (`MRes AI Research`, `Agentic AI Assistant`, `Open to 2027 SWE/AI Roles`) for direct deep-jump into matching sections & items
   - Sync left laptop workspace file Explorer (`README.md`, `experience.md`, `projects.json`, `education.md`, `contact.sh`) and dynamic 4-key Experience/Education JSON (`active_file`, `inspecting`, `duration`, `core`) with center monitor contextual lists and detail views
   - Restore two-stage hover peek + delayed centered dwell zoom on both screens alongside the pinned Center Monitor `Focus` toggle, `D`-key calibration HUD, and smooth panel transitions
-- [ ] **Sprint 3 — Full Portfolio Content Population** *(Status: Upcoming)*
-  - Populate structured content for Experience, Projects, Education, and Contact
-  - Add links, tech stack metadata, research highlights, and interactive project/role detail cards inside the IDE views
+- [x] **Sprint 3 — Full Portfolio Content Population** *(Status: Completed)*
+  - Populated Landing (`README.md` + `system_status.json`), Experience (Kathmandu & UK roles), Projects (`XAI Drift Audit`, `Agentic AI Assistant`, `Calendar & Timetable Automation`, `Project Sentinel`), Education (Hertfordshire Business School MRes expected Sep 2027, `7BUS2256`, `High Achiever Commendation — 7BUS2258`, and Kathmandu qualifications), and static GitHub Pages Contact actions
+  - Added `Bivash43` GitHub links, tech stack metadata, project outcomes, honors badge, and updated downloadable CV PDF inside the dual-screen IDE views
 - [ ] **Sprint 4 — PRS Guitar "Off the Clock" Modal** *(Status: Upcoming)*
   - Make the PRS electric guitar hotspot interactive with subtle hover feedback
   - Build the "Off the Clock" personal modal (bands, hobbies, Instagram)
